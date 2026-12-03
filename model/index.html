@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model · When will Hock Tan leave as Broadcom CEO? · Event Neutral</title>
+<link rel="stylesheet" href="https://eventneutral.com/kit/v1/kit.css?v=3">
+<script src="https://eventneutral.com/kit/v1/theme.js"></script>
+<style>
+  #curve { max-width: 760px; margin: 14px 0 4px; }
+  #causes { max-width: 640px; margin: 10px 0 4px; }
+  .legend { font-size: 14.5px; color: var(--ink-soft); margin: 4px 0 0; }
+  table.t { border-collapse: collapse; margin: 10px 0 18px; font-variant-numeric: tabular-nums; }
+  table.t th { text-align: left; font-size: 14.5px; color: var(--ink-faint); font-weight: 400; padding: 0 14px 6px 0; border-bottom: 1px solid var(--line); }
+  table.t td { padding: 6px 14px 6px 0; vertical-align: top; }
+  table.t td.n { text-align: right; }
+  .inputs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 40px 0 6px; }
+  .inputs-head h2 { margin: 0; }
+  .group { border-top: 1px solid var(--line); padding: 18px 0 6px; }
+  .group > .note { font-size: 15.5px; color: var(--ink-soft); margin: 2px 0 10px; }
+  .field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 260px) 110px; column-gap: 20px; align-items: center; padding: 10px 0 12px; }
+  .field .name { line-height: 1.3; font-weight: 600; }
+  .field .en-num input { width: 68px; }
+  .end { margin-top: 44px; }
+  .end dl { margin: 0 0 16px 20px; }
+  .end dt { font-weight: 600; margin-top: 12px; }
+  .end dd { margin: 2px 0 0; color: var(--ink-soft); max-width: 66ch; }
+  .end ul { margin-left: 20px; }
+  .end blockquote { margin: 6px 0 10px; padding-left: 14px; border-left: 2px solid var(--line); color: var(--ink-soft); max-width: 64ch; }
+  @media (max-width: 640px) {
+    .field { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; }
+    .field .name { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap wide bar-inner">
+    <a class="brand" href="https://eventneutral.com/">Event&nbsp;Neutral</a>
+    <nav class="nav">
+      <a href="https://eventneutral.com/">Home</a>
+      <a href="https://eventneutral.com/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap wide">
+    <div class="kicker">Started 2026-12-02</div>
+    <h1>When will Hock Tan leave as Broadcom CEO?</h1>
+    <nav class="wiki"><a href="../">Question</a> <a href="./" aria-current="page">Model</a></nav>
+    <p class="src"><a href="https://github.com/jmfinnegan12/hock-tan-departure-model">GitHub</a> · <a href="https://github.com/jmfinnegan12/hock-tan-departure-model/issues/new">suggest a change</a> · <a href="https://github.com/jmfinnegan12/hock-tan-departure-model/blob/main/CONTRIBUTING.md">how to contribute</a></p>
+
+    <h2>How the model works</h2>
+    <p class="measure">A CEO leaves for one of four kinds of reason: personal (retirement, family, another job), company (performance, or the company is acquired, merged or split), scandal, or health. Typical large-company rates are far too high for Tan, whose award pays only if he stays to about Nov 2, 2030. So the model has two periods. Before the award vests, each reason has a chance over the whole period; after it, a chance per year. Death is not a Yes: the market would settle at the last traded price. It only ends the question.</p>
+
+    <h2>Chance he has left, by date</h2>
+    <div class="en-chart" id="curve"></div>
+    <p class="legend" id="legend" hidden>Dashed line: the 2026-12-02 values.</p>
+    <table class="t">
+      <thead><tr><th>Date</th><th>Before 2029</th><th>Before 2031</th><th>Before 2033</th></tr></thead>
+      <tbody>
+        <tr><td>2026-12-02</td><td class="n">4.1%</td><td class="n">9.4%</td><td class="n">29.4%</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Where it comes from</h2>
+    <div class="en-seg" id="pick" role="radiogroup" aria-label="Market"></div>
+    <div class="en-chart" id="causes"></div>
+    <p class="legend" id="legend2" hidden>Dashed lines: the 2026-12-02 values.</p>
+
+    <div class="inputs-head">
+      <h2>Inputs</h2>
+      <button class="en-btn" id="reset" type="button">Reset</button>
+    </div>
+    <div id="inputs"></div>
+
+    <div class="end">
+      <details class="en-q">
+        <summary>Why these numbers</summary>
+        <dl>
+          <dt>Typical rates, revised down</dt>
+          <dd>About 12% of S&amp;P 500 CEOs leave each year;<sup class="fn"><a href="#s1">1</a></sup> two-thirds of departures are planned retirements, about one in five forced, about one in twenty over scandal.<sup class="fn"><a href="#s2">2</a>,<a href="#s3">3</a></sup><blockquote>He is one of the most highly compensated CEOs on the planet, which inclines me to skew base rates down … given that he has been with the company for 2 decades and has committed to staying. … Performance has been strong. His compensation, like I said, is extremely high. All of that leads to revising downward.</blockquote></dd>
+          <dt>Retirement before the award vests: 0.5%</dt>
+          <dd>Leaving early forfeits the award.<sup class="fn"><a href="#s4">4</a></sup> Among CEOs paid to stay to a date (Musk, Dimon, Cook, Iger, Tan's own earlier awards), none quit and forfeited in about 37 CEO-years.<sup class="fn"><a href="#s5">5</a></sup><blockquote>I think we probably take him at his word for saying that he expects to stay on through at least 2030.</blockquote></dd>
+          <dt>Performance: 10% × 10%</dt>
+          <dd>A 10% chance of severe underperformance, then a 10% chance he is out. In the bottom decile of performance, turnover is about 18% a year against 8% in the top; forced exits fall to about 1% a year after 17 years in the job.<sup class="fn"><a href="#s6">6</a></sup><blockquote>Broadcom is entangled in the AI circular financing and definitely would be exposed to negative outcomes if the AI trade was to unwind to a large extent.</blockquote></dd>
+          <dt>Scandal: 0.1%; structure change: 0.1%</dt>
+          <dd>Scandal accounts for about 0.4-0.5% of US and Canadian CEOs a year.<sup class="fn"><a href="#s3">3</a></sup> No activist short report on Broadcom was found; the bear case is about AI customers, not conduct.<sup class="fn"><a href="#s7">7</a></sup><blockquote>We don't see any evidence like gossip, nothing under the surface, nothing from short sellers.</blockquote></dd>
+          <dt>Incapacity: 1.5% a year</dt>
+          <dd>Built from yearly rates of dementia, stroke, cancer and heart failure for men aged 75-79, scaled for education and wealth, and checked against long-term-care claims among insured men and severe-disability onset.<sup class="fn"><a href="#s8">8</a></sup> No health problem has been disclosed. <blockquote>Given he is a healthy individual at his age, like I imagine it's low single digits, but non-zero.</blockquote></dd>
+          <dt>Death: a competing risk</dt>
+          <dd>About 1.4% a year now, rising to 2.4%: the US male life table at 75,<sup class="fn"><a href="#s9">9</a></sup> moved 40% of the way toward an insurer's best class.<sup class="fn"><a href="#s10">10</a></sup></dd>
+          <dt>Retirement after the award vests: 10% a year</dt>
+          <dd>Long-tenured CEOs of top companies aged 70-80 left at about 10% a year.<sup class="fn"><a href="#s5">5</a></sup><blockquote>I would just say like 10% as a ballpark for retirement. That's not a very sharp number.</blockquote></dd>
+        </dl>
+      </details>
+      <details class="en-q">
+        <summary>Weak points</summary>
+        <ul>
+          <li>The reference classes are small and built from famous CEOs, most of whom stayed.</li>
+          <li>Incapacity rests on judgment about which illnesses would end a CEO's tenure; the sourced inputs are general-population rates.</li>
+          <li>Retirement after vesting is spread evenly through the year. A handover timed to the vesting date would raise the 2031 number.</li>
+          <li>Performance after vesting uses 12% for severe underperformance, a placeholder for "increases slightly."</li>
+        </ul>
+      </details>
+      <details class="en-q">
+        <summary>What would change the forecast</summary>
+        <ul>
+          <li>A named successor, a new COO or president, or a change to the award.</li>
+          <li>Any health disclosure, a missed earnings call or a leave.</li>
+          <li>A sharp fall in AI revenue or the loss of a major custom-chip customer.</li>
+          <li>Earnings calls (next Dec 9, 2026) and annual meetings, where Broadcom has announced governance changes before.</li>
+        </ul>
+      </details>
+      <details class="en-q">
+        <summary>Update log</summary>
+        <ul>
+          <li>2026-12-02 · Model set: before the award vests, retirement 0.5%, other personal 0.3%, performance 10% × 10%, structure 0.1%, scandal 0.1%, incapacity 1.5% a year; after, retirement 10% a year. Forecast 4.1% before 2029, 9.4% before 2031, 29.4% before 2033.</li>
+        </ul>
+      </details>
+      <details class="en-q">
+        <summary>Something missing? Suggest an improvement</summary>
+        <p class="measure"><a href="https://github.com/jmfinnegan12/hock-tan-departure-model/issues/new">Suggest a change</a> on GitHub, or copy the <a href="https://github.com/jmfinnegan12/hock-tan-departure-model">repository</a> and send your version (<a href="https://github.com/jmfinnegan12/hock-tan-departure-model/blob/main/CONTRIBUTING.md">how to contribute</a>).</p>
+      </details>
+    </div>
+
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li id="s1"><a href="https://www.spencerstuart.com/research-and-insight/2025-sp-1500-ceo-transitions-behind-the-ceo-moment">Spencer Stuart. 2025 S&amp;P 1500 CEO transitions</a>; <a href="http://corpgov.law.harvard.edu/2019/12/16/ceo-succession-practices-2019-edition/">Conference Board, CEO Succession Practices, via the Harvard Law School Forum.</a></li>
+      <li id="s2"><a href="https://www.pwc.com/gx/en/news-room/press-releases/2019/ceo-turnover-record-high.html">PwC Strategy&amp;. CEO Success study, 2019</a>; <a href="http://corpgov.law.harvard.edu/2026/09/19/forced-ceo-departures/">Conference Board, Forced CEO departures, 2026.</a></li>
+      <li id="s3"><a href="https://www.cnbc.com/2019/05/15/pwc-strategy-report-top-reason-ceos-were-ousted-in-2018-was-scandals.html">CNBC, 2019-05-15, on Strategy&amp;'s ethical-lapse dismissals.</a></li>
+      <li id="s4"><a href="https://www.sec.gov/Archives/edgar/data/1730168/000119312525199281/d58273d8k.htm">Broadcom. Form 8-K, 2025-09-03: Tan PSU award.</a></li>
+      <li id="s5"><a href="https://personal.lse.ac.uk/jenter/CEO%20turnover%202020-03-10.pdf">Jenter and Lewellen, Performance-induced CEO turnover</a>; company filings and reporting on each case, listed in the research file.</li>
+      <li id="s6"><a href="https://personal.lse.ac.uk/jenter/CEO%20turnover%202020-03-10.pdf">Jenter and Lewellen, Performance-induced CEO turnover</a>; <a href="https://www.nber.org/papers/w12465.pdf">Kaplan and Minton, How has CEO turnover changed? NBER w12465.</a></li>
+      <li id="s7"><a href="https://news.bgov.com/legal-ops-and-tech/broadcom-credit-risk-soars-on-mega-ai-debt-financing-backstops">Bloomberg Government. Broadcom credit risk on AI financing backstops</a>; <a href="https://fool.com/investing/2026/11/13/why-broadcom-stock-dove-today">Motley Fool, 2026-11-13, on Redburn's downgrade.</a></li>
+      <li id="s8"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4838896">Matthews et al. 2016, dementia incidence (CFAS)</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2676725">Framingham stroke incidence</a>; <a href="https://seer.cancer.gov/csr/1975_2017/results_single/sect_02_table.07.pdf">SEER cancer incidence by age</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5861898">Cardiovascular Health Study, disability onset</a>; <a href="https://www.soa.org/globalassets/assets/files/resources/research-report/2018/ltc-incidence-rates.pdf">Society of Actuaries, long-term-care incidence, 2018.</a></li>
+      <li id="s9"><a href="https://www.cdc.gov/nchs/data/nvsr/nvsr74/nvsr74-06.pdf">CDC. United States life tables, 2023 (NVSR 74-6).</a></li>
+      <li id="s10"><a href="https://www.soa.org/resources/experience-studies/2015/2015-valuation-basic-tables/">Society of Actuaries. 2015 Valuation Basic Tables</a>; <a href="https://jamanetwork.com/journals/jama/fullarticle/2513561">Chetty et al. 2016, income and life expectancy, JAMA.</a></li>
+    </ol>
+
+    <p class="muted" style="margin-top:28px">Last updated 2026-12-02</p>
+    <p class="muted">Nothing here is financial advice or a recommendation to trade.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap wide foot-inner">© 2026 Temerity Ventures LLC · <a href="mailto:info@eventneutral.com">Contact</a></div>
+</footer>
+
+<script src="https://eventneutral.com/kit/v1/vendor/d3.v7.min.js"></script>
+<script src="https://eventneutral.com/kit/v1/kit.js?v=2"></script>
+<script src="model.js?v=1"></script>
+<script src="page.js?v=1"></script>
+</body>
+</html>
