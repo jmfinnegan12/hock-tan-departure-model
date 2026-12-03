@@ -53,7 +53,7 @@
     <p class="src"><a href="https://github.com/jmfinnegan12/hock-tan-departure-model">GitHub</a> · <a href="https://github.com/jmfinnegan12/hock-tan-departure-model/issues/new">suggest a change</a> · <a href="https://github.com/jmfinnegan12/hock-tan-departure-model/blob/main/CONTRIBUTING.md">how to contribute</a></p>
 
     <h2>How the model works</h2>
-    <p class="measure">A CEO leaves for one of four kinds of reason: personal (retirement, family, another job), company (performance, or the company is acquired, merged or split), scandal, or health. Typical large-company rates are far too high for Tan, whose award pays only if he stays to about Nov 2, 2030. So the model has two periods. Before the award vests, each reason has a chance over the whole period; after it, a chance per year. Death is not a Yes: the market would settle at the last traded price. It only ends the question.</p>
+    <p class="measure">I chose to break down the reasons a CEO leaves into four categories: personal (retirement, family, another job), company (performance, or the company is acquired, merged or split), scandal, and health. Typical large-company rates are far too high for Tan, whose award pays only if he stays to about Nov 2, 2030, so the model has two periods. Before the award vests, each reason has a chance over the whole period; after it, a chance per year. If he dies, Kalshi may settle the market at the last traded price, so death is not included as a probability of leaving.</p>
 
     <h2>Chance he has left, by date</h2>
     <div class="en-chart" id="curve"></div>
@@ -81,28 +81,28 @@
         <summary>Why these numbers</summary>
         <dl>
           <dt>Typical rates, revised down</dt>
-          <dd>About 12% of S&amp;P 500 CEOs leave each year;<sup class="fn"><a href="#s1">1</a></sup> two-thirds of departures are planned retirements, about one in five forced, about one in twenty over scandal.<sup class="fn"><a href="#s2">2</a>,<a href="#s3">3</a></sup><blockquote>He is one of the most highly compensated CEOs on the planet, which inclines me to skew base rates down … given that he has been with the company for 2 decades and has committed to staying. … Performance has been strong. His compensation, like I said, is extremely high. All of that leads to revising downward.</blockquote></dd>
+          <dd>About 12% of S&amp;P 500 CEOs leave each year;<sup class="fn"><a href="#s1">1</a></sup> two-thirds retire as planned, one in five is forced out, one in twenty leaves over scandal.<sup class="fn"><a href="#s2">2</a>,<a href="#s3">3</a></sup> Revised down for Tan's pay, 20-year tenure, commitment to stay and strong performance.</dd>
           <dt>Retirement before the award vests: 0.5%</dt>
-          <dd>Leaving early forfeits the award.<sup class="fn"><a href="#s4">4</a></sup> Among CEOs paid to stay to a date (Musk, Dimon, Cook, Iger, Tan's own earlier awards), none quit and forfeited in about 37 CEO-years.<sup class="fn"><a href="#s5">5</a></sup><blockquote>I think we probably take him at his word for saying that he expects to stay on through at least 2030.</blockquote></dd>
+          <dd>Leaving early forfeits the award.<sup class="fn"><a href="#s4">4</a></sup> CEOs paid to stay to a date have not quit early in about 37 CEO-years.<sup class="fn"><a href="#s5">5</a></sup></dd>
           <dt>Performance: 10% × 10%</dt>
-          <dd>A 10% chance of severe underperformance, then a 10% chance he is out. In the bottom decile of performance, turnover is about 18% a year against 8% in the top; forced exits fall to about 1% a year after 17 years in the job.<sup class="fn"><a href="#s6">6</a></sup><blockquote>Broadcom is entangled in the AI circular financing and definitely would be exposed to negative outcomes if the AI trade was to unwind to a large extent.</blockquote></dd>
-          <dt>Scandal: 0.1%; structure change: 0.1%</dt>
-          <dd>Scandal accounts for about 0.4-0.5% of US and Canadian CEOs a year.<sup class="fn"><a href="#s3">3</a></sup> No activist short report on Broadcom was found; the bear case is about AI customers, not conduct.<sup class="fn"><a href="#s7">7</a></sup><blockquote>We don't see any evidence like gossip, nothing under the surface, nothing from short sellers.</blockquote></dd>
+          <dd>A 10% chance of severe underperformance, mainly an AI unwind, then a 10% chance he is out. Forced exits fall to about 1% a year after 17 years in the role.<sup class="fn"><a href="#s6">6</a></sup></dd>
+          <dt>Scandal and structure change: 0.1% each</dt>
+          <dd>Scandal ends about 0.4–0.5% of CEO tenures a year.<sup class="fn"><a href="#s3">3</a></sup> No short report, rumor or conduct issue at Broadcom.<sup class="fn"><a href="#s7">7</a></sup></dd>
           <dt>Incapacity: 1.5% a year</dt>
-          <dd>Built from yearly rates of dementia, stroke, cancer and heart failure for men aged 75-79, scaled for education and wealth, and checked against long-term-care claims among insured men and severe-disability onset.<sup class="fn"><a href="#s8">8</a></sup> No health problem has been disclosed. <blockquote>Given he is a healthy individual at his age, like I imagine it's low single digits, but non-zero.</blockquote></dd>
-          <dt>Death: a competing risk</dt>
-          <dd>About 1.4% a year now, rising to 2.4%: the US male life table at 75,<sup class="fn"><a href="#s9">9</a></sup> moved 40% of the way toward an insurer's best class.<sup class="fn"><a href="#s10">10</a></sup></dd>
+          <dd>Incidence of dementia, stroke, cancer and heart failure for men 75–79, scaled for education and wealth.<sup class="fn"><a href="#s8">8</a></sup></dd>
+          <dt>Death: 1.4% a year, rising to 2.4%</dt>
+          <dd>US male life table,<sup class="fn"><a href="#s9">9</a></sup> adjusted toward an insurer's preferred class.<sup class="fn"><a href="#s10">10</a></sup></dd>
           <dt>Retirement after the award vests: 10% a year</dt>
-          <dd>Long-tenured CEOs of top companies aged 70-80 left at about 10% a year.<sup class="fn"><a href="#s5">5</a></sup><blockquote>I would just say like 10% as a ballpark for retirement. That's not a very sharp number.</blockquote></dd>
+          <dd>The rate for long-tenured CEOs of top companies aged 70–80.<sup class="fn"><a href="#s5">5</a></sup></dd>
         </dl>
       </details>
       <details class="en-q">
         <summary>Weak points</summary>
         <ul>
-          <li>The reference classes are small and built from famous CEOs, most of whom stayed.</li>
-          <li>Incapacity rests on judgment about which illnesses would end a CEO's tenure; the sourced inputs are general-population rates.</li>
-          <li>Retirement after vesting is spread evenly through the year. A handover timed to the vesting date would raise the 2031 number.</li>
-          <li>Performance after vesting uses 12% for severe underperformance, a placeholder for "increases slightly."</li>
+          <li>The reference classes could be prone to survivorship bias.</li>
+          <li>Incapacity rests on judgment about which illnesses end a tenure.</li>
+          <li>Retirement after vesting is spread evenly; a handover timed to the vesting date would raise the 2031 number.</li>
+          <li>Severe underperformance after vesting (12%) is a placeholder.</li>
         </ul>
       </details>
       <details class="en-q">
@@ -111,6 +111,8 @@
           <li>A named successor, a new COO or president, or a change to the award.</li>
           <li>Any health disclosure, a missed earnings call or a leave.</li>
           <li>A sharp fall in AI revenue or the loss of a major custom-chip customer.</li>
+          <li>A shift in shareholder or investor sentiment.</li>
+          <li>News or signs of a scandal or wrongdoing.</li>
           <li>Earnings calls (next Dec 9, 2026) and annual meetings, where Broadcom has announced governance changes before.</li>
         </ul>
       </details>
