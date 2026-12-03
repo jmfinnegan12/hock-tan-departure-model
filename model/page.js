@@ -12,13 +12,13 @@ fetch('inputs.json', { cache: 'no-cache' }).then((r) => r.json()).then((cfg) => 
   const root = document.getElementById('inputs');
   const fields = {};
   const ROWS = [
-    { k: 'retirement', label: 'Retirement or planned handover', max: { before: 10, after: 30 } },
+    { cat: 'Personal', k: 'retirement', label: 'Retirement or planned handover', max: { before: 10, after: 30 } },
     { k: 'other_personal', label: 'Family, another job, unexplained', max: { before: 5, after: 5 } },
-    { k: 'severe_underperformance', label: 'Severe underperformance', max: { before: 50, after: 50 } },
+    { cat: 'Company', k: 'severe_underperformance', label: 'Severe underperformance', max: { before: 50, after: 50 } },
     { k: 'out_given_underperformance', label: 'He is out, given severe underperformance', max: { before: 50, after: 50 } },
     { k: 'structure', label: 'Structure change: acquired, merged or split', max: { before: 5, after: 5 } },
-    { k: 'scandal', label: 'Scandal, personal or company', max: { before: 5, after: 5 } },
-    { k: 'incapacity_per_year', label: 'Incapacity, per year', max: { before: 6, after: 6 } },
+    { cat: 'Scandal', k: 'scandal', label: 'Leaves given a scandal, personal or company', max: { before: 5, after: 5 } },
+    { cat: 'Health', k: 'incapacity_per_year', label: 'Incapacity, per year', max: { before: 6, after: 6 } },
   ];
   const GROUPS = [
     { key: 'before', name: 'Before the award vests', note: 'Chance over the whole period to Nov 2, 2030, except incapacity.' },
@@ -29,6 +29,7 @@ fetch('inputs.json', { cache: 'no-cache' }).then((r) => r.json()).then((cfg) => 
     el('h3', '', sec, g.name);
     el('p', 'note', sec, g.note);
     ROWS.forEach((s) => {
+      if (s.cat) el('h4', 'cat', sec, s.cat);
       const row = el('div', 'field', sec);
       el('div', 'name', row, s.label);
       const f = EN.sliderField({ value: prm[g.key][s.k] * 100, min: 0, max: 100, step: 0.1, unit: '%', sliderMax: s.max[g.key],

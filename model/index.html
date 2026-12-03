@@ -14,18 +14,22 @@
   table.t th { text-align: left; font-size: 14.5px; color: var(--ink-faint); font-weight: 400; padding: 0 14px 6px 0; border-bottom: 1px solid var(--line); }
   table.t td { padding: 6px 14px 6px 0; vertical-align: top; }
   table.t td.n { text-align: right; }
+  table.cats { max-width: 980px; }
+  table.cats th { vertical-align: bottom; }
+  table.cats tr.cat td { border-top: 1px solid var(--line); }
   .inputs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 40px 0 6px; }
   .inputs-head h2 { margin: 0; }
   .group { border-top: 1px solid var(--line); padding: 18px 0 6px; }
   .group > .note { font-size: 15.5px; color: var(--ink-soft); margin: 2px 0 10px; }
   .field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 260px) 110px; column-gap: 20px; align-items: center; padding: 10px 0 12px; }
   .field .name { line-height: 1.3; font-weight: 600; }
+  .group h4.cat { margin: 14px 0 0; font-size: 14.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
   .field .en-num input { width: 68px; }
   .end { margin-top: 44px; }
   .end dl { margin: 0 0 16px 20px; }
   .end dt { font-weight: 600; margin-top: 12px; }
   .end dd { margin: 2px 0 0; color: var(--ink-soft); max-width: 66ch; }
-  .end ul { margin-left: 20px; }
+  .end ul, .end ol { margin-left: 20px; }
   .end blockquote { margin: 6px 0 10px; padding-left: 14px; border-left: 2px solid var(--line); color: var(--ink-soft); max-width: 64ch; }
   @media (max-width: 640px) {
     .field { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; }
@@ -53,7 +57,19 @@
     <p class="src"><a href="https://github.com/jmfinnegan12/hock-tan-departure-model">GitHub</a> · <a href="https://github.com/jmfinnegan12/hock-tan-departure-model/issues/new">suggest a change</a> · <a href="https://github.com/jmfinnegan12/hock-tan-departure-model/blob/main/CONTRIBUTING.md">how to contribute</a></p>
 
     <h2>How the model works</h2>
-    <p class="measure">I chose to break down the reasons a CEO leaves into four categories: personal (retirement, family, another job), company (performance, or the company is acquired, merged or split), scandal, and health. Typical large-company rates are far too high for Tan, whose award pays only if he stays to about Nov 2, 2030, so the model has two periods. Before the award vests, each reason has a chance over the whole period; after it, a chance per year. If he dies, Kalshi may settle the market at the last traded price, so death is not included as a probability of leaving.</p>
+    <p class="measure">I chose to break down the reasons a CEO leaves into four categories: personal, company, scandal and health, each split into the reasons in the table below. Typical large-company rates are far too high for Tan, whose award pays only if he stays to about Nov 2, 2030, so the model has two periods. Before the award vests, each reason has a chance over the whole period; after it, a chance per year. If he dies, Kalshi may settle the market at the last traded price, so death is not included as a probability of leaving.</p>
+    <table class="t cats">
+      <thead><tr><th>Category</th><th>Reason</th><th>Typical large-company CEO, per year</th><th>Tan, before the award vests (whole period)</th><th>Tan, after it vests (per year)</th></tr></thead>
+      <tbody>
+        <tr class="cat"><td rowspan="2"><strong>Personal</strong></td><td>Retirement or planned handover</td><td class="n">about 8%<sup class="fn"><a href="#s1">1</a>,<a href="#s2">2</a></sup></td><td class="n">0.5%</td><td class="n">10%</td></tr>
+        <tr><td>Family, another job, unexplained</td><td class="n">about 1%<sup class="fn"><a href="#s2">2</a></sup></td><td class="n">0.3%</td><td class="n">0.3%</td></tr>
+        <tr class="cat"><td rowspan="2"><strong>Company</strong></td><td>Performance: severe underperformance × leaves given it</td><td class="n">2–3%<sup class="fn"><a href="#s6">6</a></sup></td><td class="n">10% × 10%</td><td class="n">12% × 10%</td></tr>
+        <tr><td>Structure change: acquired, merged or split</td><td class="n">2–3%</td><td class="n">0.1%</td><td class="n">0.1%</td></tr>
+        <tr class="cat"><td><strong>Scandal</strong></td><td>Leaves given a personal or company scandal</td><td class="n">0.4–0.5%<sup class="fn"><a href="#s3">3</a></sup></td><td class="n">0.1%</td><td class="n">0.1%</td></tr>
+        <tr class="cat"><td rowspan="2"><strong>Health</strong></td><td>Incapacity while alive</td><td class="n">2.4–2.9% at 75–79<sup class="fn"><a href="#s8">8</a></sup></td><td class="n">1.5% a year</td><td class="n">1.6%</td></tr>
+        <tr><td>Death</td><td colspan="3">Not a probability of leaving: Kalshi may settle at the last traded price</td></tr>
+      </tbody>
+    </table>
 
     <h2>Chance he has left, by date</h2>
     <div class="en-chart" id="curve"></div>
@@ -78,6 +94,17 @@
 
     <div class="end">
       <details class="en-q">
+        <summary>How I built it</summary>
+        <ol>
+          <li>Background research on Tan: his current plans and succession, then base rates for the S&amp;P 500, which I decided needed to be revised for someone in his particular circumstances.</li>
+          <li>A mutually exclusive, collectively exhaustive list of reasons why he would leave: personal, company, scandal, health.</li>
+          <li>Research on typical large-company CEO base rates for each, as my starting point.</li>
+          <li>Adjustments for someone in Tan's position specifically, given his tenure, age, incentives and company performance: moving from the outside view to the inside view.</li>
+          <li>The bear case: short sellers and anyone with a contrarian view who might be clued into disruptions on the horizon that could be related to, caused by, or precipitate his departure.</li>
+        </ol>
+        <p class="measure">The hardest input was severe underperformance: both the chance of it happening and the chance he leaves given it.</p>
+      </details>
+      <details class="en-q">
         <summary>Why these numbers</summary>
         <dl>
           <dt>Typical rates, revised down</dt>
@@ -86,8 +113,8 @@
           <dd>Leaving early forfeits the award.<sup class="fn"><a href="#s4">4</a></sup> CEOs paid to stay to a date have not quit early in about 37 CEO-years.<sup class="fn"><a href="#s5">5</a></sup></dd>
           <dt>Performance: 10% × 10%</dt>
           <dd>A 10% chance of severe underperformance, mainly an AI unwind, then a 10% chance he is out. Forced exits fall to about 1% a year after 17 years in the role.<sup class="fn"><a href="#s6">6</a></sup></dd>
-          <dt>Scandal and structure change: 0.1% each</dt>
-          <dd>Scandal ends about 0.4–0.5% of CEO tenures a year.<sup class="fn"><a href="#s3">3</a></sup> No short report, rumor or conduct issue at Broadcom.<sup class="fn"><a href="#s7">7</a></sup></dd>
+          <dt>Leaving over a scandal, and structure change: 0.1% each</dt>
+          <dd>The scandal input is the chance he leaves because of one, not the chance one happens. Scandal ends about 0.4–0.5% of CEO tenures a year.<sup class="fn"><a href="#s3">3</a></sup> No short report, rumor or conduct issue at Broadcom.<sup class="fn"><a href="#s7">7</a></sup></dd>
           <dt>Incapacity: 1.5% a year</dt>
           <dd>Incidence of dementia, stroke, cancer and heart failure for men 75–79, scaled for education and wealth.<sup class="fn"><a href="#s8">8</a></sup></dd>
           <dt>Death: 1.4% a year, rising to 2.4%</dt>
@@ -153,7 +180,7 @@
 
 <script src="https://eventneutral.com/kit/v1/vendor/d3.v7.min.js"></script>
 <script src="https://eventneutral.com/kit/v1/kit.js?v=2"></script>
-<script src="model.js?v=1"></script>
-<script src="page.js?v=1"></script>
+<script src="model.js?v=2"></script>
+<script src="page.js?v=2"></script>
 </body>
 </html>

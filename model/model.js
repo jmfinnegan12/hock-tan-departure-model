@@ -8,7 +8,7 @@
     { key: 'other_personal', name: 'Family, another job, unexplained', group: 'Personal' },
     { key: 'performance', name: 'Performance', group: 'Company' },
     { key: 'structure', name: 'Structure change', group: 'Company' },
-    { key: 'scandal', name: 'Scandal', group: 'Scandal' },
+    { key: 'scandal', name: 'Leaves given a scandal', group: 'Scandal' },
     { key: 'incapacity', name: 'Incapacity', group: 'Health' },
   ];
   // constant yearly hazard giving probability p over t years
