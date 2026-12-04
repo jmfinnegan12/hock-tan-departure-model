@@ -51,7 +51,7 @@ fetch('inputs.json', { cache: 'no-cache' }).then((r) => r.json()).then((cfg) => 
     const ymax = Math.max(0.5, d3.max(R.curve, (d) => d.p) * 1.15);
     const y = d3.scaleLinear([0, ymax], [height - m.b, m.t]);
     svg.append('g').attr('transform', `translate(0,${height - m.b})`)
-      .call(d3.axisBottom(x).tickValues(d3.range(2027, 2034).map((yr) => new Date(Date.UTC(yr, 0, 1)))).tickFormat(d3.timeFormat('%Y')).tickSizeOuter(0))
+      .call(d3.axisBottom(x).tickValues(d3.range(2027, 2034).map((yr) => new Date(Date.UTC(yr, 0, 1)))).tickFormat(d3.utcFormat('%Y')).tickSizeOuter(0))
       .call((g) => g.selectAll('text').attr('font-size', 14).attr('fill', 'var(--ink-faint)'))
       .call((g) => g.selectAll('line,path').attr('stroke', 'var(--line)'));
     svg.append('g').attr('transform', `translate(${m.l},0)`)
